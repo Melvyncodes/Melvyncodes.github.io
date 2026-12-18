@@ -1,6 +1,6 @@
 # Making project and contact links usable without JavaScript
 
-**Scope:** A focused accessibility redesign of the portfolio homepage. This branch is a review build, not a full WCAG audit or a claim of conformance.
+**Scope:** A focused accessibility redesign of the portfolio homepage. The redesign was merged into the portfolio’s main branch. It is not a full WCAG audit or a claim of conformance.
 
 ## What changed
 
@@ -20,7 +20,7 @@
 
 Retested the exact HTML from the live site against the revised file in Chromium at 360 and 1440 CSS pixels. All seven project cards/contact link elements were visible under both failure conditions on the revised page. Also checked keyboard skip navigation, heading offsets, theme persistence, reduced motion, no horizontal page overflow, and normal/hover text contrast in both themes. Tests ran locally with external resources blocked. This does not cover screen reader announcements, real phones, browser zoom, all color combinations, or other browsers.
 
-To reproduce from this branch (requires Python and Git):
+To reproduce from the repository (requires Python and Git):
 
 ```sh
 python -m pip install playwright
