@@ -22,8 +22,10 @@
         --border-soft: #ede9e3;
         --text: #1a1714;
         --text-2: #4a4540;
-        --text-3: #8c8580;
-        --accent: #2f6fdd;
+        --text-3: #635d58;
+        --accent: #2860c4;
+        --primary-text: #fff;
+        --primary-hover: #204da0;
         --accent-bg: #edf3fc;
         --accent-2: #c96a3a;
         --tag-bg: #f0ede8;
@@ -41,8 +43,10 @@
         --border-soft: #272320;
         --text: #f0ece6;
         --text-2: #b0a89e;
-        --text-3: #6e6560;
+        --text-3: #a9a099;
         --accent: #5b93f0;
+        --primary-text: #141210;
+        --primary-hover: #84b1f8;
         --accent-bg: #1a2336;
         --accent-2: #e0895a;
         --tag-bg: #28241f;
@@ -61,7 +65,28 @@
         padding: 0;
       }
       html {
-        scroll-behavior: smooth;
+        scroll-padding-top: 76px;
+      }
+
+      :focus-visible {
+        outline: 3px solid var(--accent);
+        outline-offset: 4px;
+      }
+
+      .skip-link {
+        position: fixed;
+        top: 12px;
+        left: 12px;
+        z-index: 101;
+        background: var(--surface);
+        color: var(--text);
+        padding: 8px 14px;
+        border-radius: 6px;
+        transform: translateY(-150%);
+      }
+
+      .skip-link:focus {
+        transform: none;
       }
 
       body {
@@ -263,11 +288,11 @@
       }
       .btn-primary {
         background: var(--accent);
-        color: #fff;
+        color: var(--primary-text);
         box-shadow: 0 2px 8px rgba(47, 111, 221, 0.25);
       }
       .btn-primary:hover {
-        filter: brightness(1.1);
+        background: var(--primary-hover);
         transform: translateY(-1px);
         box-shadow: 0 4px 18px rgba(47, 111, 221, 0.35);
       }
@@ -661,41 +686,21 @@
         text-decoration: none;
       }
 
-      /* ── ANIMATIONS ───────────────────────────────────────── */
-      .fade-in {
-        opacity: 0;
-        transform: translateY(18px);
-        animation: fadeIn 0.65s ease forwards;
-      }
-      @keyframes fadeIn {
-        to {
-          opacity: 1;
-          transform: translateY(0);
+      @media (prefers-reduced-motion: reduce) {
+        *, *::before, *::after {
+          transition: none !important;
+          animation: none !important;
         }
-      }
-      .d1 {
-        animation-delay: 0.1s;
-      }
-      .d2 {
-        animation-delay: 0.25s;
-      }
-      .d3 {
-        animation-delay: 0.42s;
-      }
-      .d4 {
-        animation-delay: 0.58s;
-      }
 
-      .reveal {
-        opacity: 0;
-        transform: translateY(20px);
-        transition:
-          opacity 0.6s ease,
-          transform 0.6s ease;
-      }
-      .reveal.visible {
-        opacity: 1;
-        transform: translateY(0);
+        .hero, .project-card, .project-card:hover, .btn-primary:hover,
+        .about-card-item:hover, .skill-block:hover, .social-link:hover,
+        .social-link:hover .social-arrow {
+          transform: none;
+        }
+
+        .proj-link:hover {
+          gap: 6px;
+        }
       }
 
       /* ── RESPONSIVE ───────────────────────────────────────── */
@@ -750,6 +755,7 @@
     </style>
   </head>
   <body>
+    <a class="skip-link" href="#main">Skip to main content</a>
     <!-- NAV -->
     <nav>
       <a href="#" class="nav-logo">Melvin<span>.</span></a>
@@ -761,11 +767,14 @@
         <li><a href="#contact">Contact</a></li>
       </ul>
       <div class="nav-right">
-        <span class="theme-icon" id="themeIcon">☀️</span>
+        <span class="theme-icon" id="themeIcon" aria-hidden="true" hidden>☀️</span>
         <button
           class="theme-toggle"
           id="themeToggle"
-          aria-label="Toggle theme"
+          type="button"
+          aria-label="Dark theme"
+          aria-pressed="false"
+          hidden
         ></button>
         <div class="nav-status">
           <div class="status-dot"></div>
@@ -774,22 +783,23 @@
       </div>
     </nav>
 
+    <main id="main" tabindex="-1">
     <!-- HERO -->
     <div class="hero">
       <div class="hero-inner">
-        <div class="hero-chip fade-in d1">
+        <div class="hero-chip">
           <span class="hero-chip-dot"></span>
           Full-Stack Developer · Web3 Builder
         </div>
-        <h1 class="hero-name fade-in d2">Atsiangbe<br /><em>Melvin.</em></h1>
-        <p class="hero-desc fade-in d3">
+        <h1 class="hero-name">Atsiangbe<br /><em>Melvin.</em></h1>
+        <p class="hero-desc">
           Computer Science student at Bowen University building intentional web
           experiences and on-chain tools. I work across the full stack, from
           clean frontend interfaces to backend systems, Solana bots, and
           automated trading solutions. I turn strong ideas into real working
           products.
         </p>
-        <div class="hero-actions fade-in d4">
+        <div class="hero-actions">
           <a href="#projects" class="btn btn-primary">View my work →</a>
           <a href="#contact" class="btn btn-outline">Get in touch</a>
         </div>
@@ -798,12 +808,12 @@
 
     <!-- ABOUT -->
     <section id="about">
-      <div class="reveal"><p class="section-label">Who I am</p></div>
-      <div class="reveal">
+      <div><p class="section-label">Who I am</p></div>
+      <div>
         <h2 class="section-title">A builder at heart.</h2>
       </div>
       <div class="about-grid">
-        <div class="about-text reveal">
+        <div class="about-text">
           <p>
             I'm <strong>Atsiangbe Melvin</strong>, a Computer Science student at
             <strong>Bowen University, Nigeria</strong>, passionate about
@@ -824,7 +834,7 @@
             to collaborate on meaningful products.
           </p>
         </div>
-        <div class="about-card reveal">
+        <div class="about-card">
           <div class="about-card-item">
             <span class="card-label">Location</span>
             <span class="card-value">Nigeria 🇳🇬</span>
@@ -851,10 +861,10 @@
 
     <!-- SKILLS -->
     <section id="skills">
-      <div class="reveal"><p class="section-label">What I work with</p></div>
-      <div class="reveal"><h2 class="section-title">Skills & tools.</h2></div>
+      <div><p class="section-label">What I work with</p></div>
+      <div><h2 class="section-title">Skills & tools.</h2></div>
       <div class="skills-grid">
-        <div class="skill-block reveal">
+        <div class="skill-block">
           <div class="skill-block-title">Frontend</div>
           <div class="tags">
             <span class="tag">HTML / CSS</span>
@@ -863,7 +873,7 @@
             <span class="tag">Responsive UI</span>
           </div>
         </div>
-        <div class="skill-block reveal">
+        <div class="skill-block">
           <div class="skill-block-title">Backend</div>
           <div class="tags">
             <span class="tag">Python</span>
@@ -871,7 +881,7 @@
             <span class="tag">JWT Auth</span>
           </div>
         </div>
-        <div class="skill-block reveal">
+        <div class="skill-block">
           <div class="skill-block-title">Web3 / Blockchain</div>
           <div class="tags">
             <span class="tag">Solana</span>
@@ -880,7 +890,7 @@
             <span class="tag">Smart Contracts</span>
           </div>
         </div>
-        <div class="skill-block reveal">
+        <div class="skill-block">
           <div class="skill-block-title">Infra & Tools</div>
           <div class="tags">
             <span class="tag">Git / GitHub</span>
@@ -888,7 +898,7 @@
             <span class="tag">Telethon</span>
           </div>
         </div>
-        <div class="skill-block reveal">
+        <div class="skill-block">
           <div class="skill-block-title">Academic</div>
           <div class="tags">
             <span class="tag">Prolog</span>
@@ -897,7 +907,7 @@
             <span class="tag">ML Concepts</span>
           </div>
         </div>
-        <div class="skill-block reveal">
+        <div class="skill-block">
           <div class="skill-block-title">Creative</div>
           <div class="tags">
             <span class="tag">Graphic Design</span>
@@ -910,12 +920,12 @@
 
     <!-- PROJECTS -->
     <section id="projects">
-      <div class="reveal"><p class="section-label">What I've built</p></div>
-      <div class="reveal">
+      <div><p class="section-label">What I've built</p></div>
+      <div>
         <h2 class="section-title">Selected projects.</h2>
       </div>
       <div class="projects-list">
-        <div class="project-card featured reveal">
+        <div class="project-card featured">
           <div>
             <p class="proj-label">Featured Project · 2026</p>
             <h3 class="proj-name">CampusTrack</h3>
@@ -946,7 +956,7 @@
           </div>
         </div>
 
-        <div class="project-card reveal">
+        <div class="project-card">
           <div>
             <p class="proj-label">Automation · Blockchain</p>
             <h3 class="proj-name">Solana Sniper Bot</h3>
@@ -980,10 +990,10 @@
 
     <!-- EDUCATION -->
     <section id="education">
-      <div class="reveal"><p class="section-label">Background</p></div>
-      <div class="reveal"><h2 class="section-title">Education.</h2></div>
+      <div><p class="section-label">Background</p></div>
+      <div><h2 class="section-title">Education.</h2></div>
       <div class="edu-list">
-        <div class="edu-item reveal">
+        <div class="edu-item">
           <div class="edu-date">2022 — Present</div>
           <div>
             <div class="edu-degree">B.Sc. Computer Science</div>
@@ -996,7 +1006,7 @@
             </p>
           </div>
         </div>
-        <div class="edu-item reveal">
+        <div class="edu-item">
           <div class="edu-date">Ongoing</div>
           <div>
             <div class="edu-degree">Web3 & Blockchain Engineering</div>
@@ -1013,9 +1023,9 @@
 
     <!-- CONTACT -->
     <section id="contact">
-      <div class="reveal"><p class="section-label">Let's talk</p></div>
+      <div><p class="section-label">Let's talk</p></div>
       <div class="contact-wrapper">
-        <div class="reveal">
+        <div>
           <h2 class="contact-cta">Have something in mind? Let's build it.</h2>
           <p class="contact-sub">
             I'm open to freelance work, internships, Web3 collaborations, and
@@ -1025,7 +1035,7 @@
             >Send an email →</a
           >
         </div>
-        <div class="socials reveal">
+        <div class="socials">
           <a
             href="https://github.com/Melvyncodes"
             class="social-link"
@@ -1053,6 +1063,7 @@
         </div>
       </div>
     </section>
+    </main>
 
     <!-- FOOTER -->
     <footer>
@@ -1064,37 +1075,30 @@
     </footer>
 
     <script>
-      // Theme toggle — persists via localStorage
-      const toggle = document.getElementById("themeToggle");
-      const icon = document.getElementById("themeIcon");
-      const html = document.documentElement;
+      (() => {
+        const html = document.documentElement;
+        const toggle = document.getElementById("themeToggle");
+        const icon = document.getElementById("themeIcon");
 
-      const saved = localStorage.getItem("am-theme") || "light";
-      html.setAttribute("data-theme", saved);
-      icon.textContent = saved === "dark" ? "🌙" : "☀️";
+        function applyTheme(theme) {
+          const dark = theme === "dark";
+          html.setAttribute("data-theme", dark ? "dark" : "light");
+          toggle.setAttribute("aria-pressed", String(dark));
+          icon.textContent = dark ? "🌙" : "☀️";
+        }
 
-      toggle.addEventListener("click", () => {
-        const next =
-          html.getAttribute("data-theme") === "light" ? "dark" : "light";
-        html.setAttribute("data-theme", next);
-        icon.textContent = next === "dark" ? "🌙" : "☀️";
-        localStorage.setItem("am-theme", next);
-      });
+        let saved;
+        try { saved = localStorage.getItem("am-theme"); } catch {}
+        applyTheme(saved);
+        toggle.addEventListener("click", () => {
+          const next = html.getAttribute("data-theme") === "dark" ? "light" : "dark";
+          applyTheme(next);
+          try { localStorage.setItem("am-theme", next); } catch {}
+        });
 
-      // Scroll reveal
-      const obs = new IntersectionObserver(
-        (entries) => {
-          entries.forEach((e) => {
-            if (e.isIntersecting) {
-              e.target.classList.add("visible");
-              obs.unobserve(e.target);
-            }
-          });
-        },
-        { threshold: 0.1 },
-      );
-
-      document.querySelectorAll(".reveal").forEach((el) => obs.observe(el));
+        toggle.hidden = false;
+        icon.hidden = false;
+      })();
     </script>
   </body>
 </html>
