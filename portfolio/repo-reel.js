@@ -161,7 +161,7 @@
     "capturedAt": "2026-12-24T21:59:04.234799Z"
   }
 };
-  const FEATURE_ORDER = Object.keys(FEATURED);
+  const FEATURE_ORDER = ['subalert','qr-attendance','static-relay','github-activity-visualizer','personal-finance-dashboard'];
   // These five deployments are also used by the portfolio's existing case studies.
   const KNOWN_LIVE = {
     'static-relay': 'https://melvyncodes.github.io/static-relay/',
@@ -222,7 +222,7 @@
       if (!r || r.private !== false || String(r.owner?.login).toLowerCase() !== OWNER.toLowerCase() ||
           typeof r.name !== 'string' || !/^[A-Za-z0-9_.-]{1,100}$/.test(r.name)) continue;
       const key = r.name.toLowerCase();
-      if (key === OWNER.toLowerCase() || seen.has(key)) continue;
+      if (key === OWNER.toLowerCase() || key === OWNER.toLowerCase()+'.github.io' || seen.has(key)) continue;
       seen.add(key);
       result.push({
         name:r.name, private:false, owner:{login:OWNER},
@@ -239,7 +239,7 @@
   function ordered(items) {
     const nonfeatured = items.filter(r=>!FEATURED[r.name.toLowerCase()]);
     const features = FEATURE_ORDER.map(key=>items.find(r=>r.name.toLowerCase()===key)).filter(Boolean);
-    return [...features.slice(0,2),...nonfeatured.slice(0,1),...features.slice(2),...nonfeatured.slice(1)];
+    return [...features.slice(0,3),...nonfeatured.slice(0,1),...features.slice(3),...nonfeatured.slice(1)];
   }
   if(typeof module==='object' && module.exports){ module.exports={normalize,ordered,website,projectUrl,canEmbed,needsLivePreview,SCREENSHOTS}; return; }
   const nodes = [...document.querySelectorAll('[data-repo-reel]')];

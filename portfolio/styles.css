@@ -151,3 +151,73 @@ button.repo-card{text-align:left;color:var(--ink);font:inherit;cursor:pointer}
 .intro-photo{width:52px;height:52px;object-fit:cover;object-position:50% 88%;border-radius:50%;box-shadow:0 0 0 3px var(--paper),0 0 0 4px #cfc6bb;margin-right:5px}
 .about-photo{width:min(100%,350px);height:auto;aspect-ratio:4/4.5;object-fit:cover;object-position:50% 88%;border-radius:20px;margin-top:28px}
 @media(max-width:600px){.hero-intro{max-width:280px;margin-inline:auto;flex-direction:column;gap:4px}.hero-intro .intro-separator{display:none}.intro-photo{margin:0 0 9px}.about-photo{width:min(100%,310px);margin-top:20px}}
+
+/* Editorial headings and persistent colour mode */
+@font-face{font-family:Fraunces;src:url("fraunces.woff") format("woff");font-weight:700;font-display:swap}
+:root{--accent:#9d482c;--display:Fraunces,Georgia,serif}
+.hero h1,.section-head h2,.about h2,.contact h2,.project h3,.dialog-body h2,.resume-main h1{
+  font-family:var(--display);font-weight:700;letter-spacing:-.05em;line-height:1.04
+}
+.hero h1{font-size:clamp(40px,7.35vw,106px);margin:24px auto}
+.hero-line:last-child{color:var(--accent)}
+.hero .lead{font-size:clamp(16px,1.4vw,19px);max-width:60ch;text-wrap:balance}
+.lead a,.resume-main article a{text-decoration:underline;text-underline-offset:.2em;text-decoration-color:var(--accent)}
+.lead a:hover{color:var(--accent)}
+.hero-copy{max-width:1050px}
+.navlinks{gap:clamp(14px,2vw,30px);margin:auto}
+#themeToggle{color:inherit;display:grid;place-items:center;flex:none;border:1px solid var(--line);background:none;border-radius:50%;width:40px;height:40px;padding:0}
+#themeToggle:hover{border-color:currentColor}
+.sun,[data-theme=dark] .moon{display:none}
+[data-theme=dark] .sun{display:block}
+#skills{margin-top:1.7rem;font-size:1.4rem;letter-spacing:-.04em}
+#education,#skills{scroll-margin-top:1rem}
+#education:target h3,#skills:target{color:var(--accent)}
+.project-copy,.project-list,.about-content,.approach-panel{min-width:0}
+.project h3{font-size:clamp(32px,3.6vw,55px);overflow-wrap:anywhere}
+.project .button.dark{background:var(--project-ink);color:white}
+.project .button.dark:hover{background:#131312}
+.print-bar{gap:10px;flex-wrap:wrap}
+.print-bar #themeToggle{margin-left:auto}
+@media(min-width:701px) and (max-width:960px){
+  .nav.wrap{width:96%;gap:10px}
+  .navlinks{gap:12px;font-size:12px}
+  .nav .wordmark{font-size:20px}
+  .nav .button.small{font-size:12px;padding-inline:11px}
+}
+@media(max-width:700px){
+  .nav #themeToggle{width:36px;height:36px;margin-left:auto}
+  .nav>.button.small{margin-left:0}
+  .hero h1{font-size:10.5vw;line-height:1.08;margin:18px auto}
+  .hero-intro{flex-direction:column;gap:3px;font-size:14px}
+  .intro-separator{display:none}
+  .section-head h2,.about h2,.contact h2{font-size:clamp(38px,9.7vw,62px)}
+}
+@media(max-width:375px){.nav>.button.small{display:none}.hero h1{font-size:10vw}}
+@media screen {
+  html[data-theme=dark]{--paper:#111921;--ink:#f6f2ea;--line:#455361;--muted:#c9d1d7;--accent:#efb48f;color-scheme:dark}
+  [data-theme=dark] .hero{background:radial-gradient(ellipse at 50% 95%,#223547,#111921 68%)}
+  [data-theme=dark] .site-header{background:#111921f5;box-shadow:0 1px var(--line)}
+  [data-theme=dark] :is(.navlinks,.menu){background:var(--paper);color:var(--ink);border-color:var(--line)}
+  [data-theme=dark] .navlinks a{border-color:var(--line)}
+  [data-theme=dark] .menu span{background:var(--ink)}
+  [data-theme=dark] :is(.intro,.hero-intro,.lead,.section-head>p,.filter-count,.more-work p,.tool-list p,.about-content>p,.approach-tab small,.approach-panel p,.repo-reel-foot,.resume-main p,.resume-main .details,.resume-main .resume-sub){color:var(--muted)}
+  [data-theme=dark] .repo-sync-status{color:var(--muted)!important}
+  [data-theme=dark] :is(.repo-controls button,.filter,.approach-tab,.button.ghost){border-color:#637482}
+  [data-theme=dark] :is(.button.dark,.skip,.filter.active,.repo-controls button[data-repo-pause]){background:#f8efe3;color:#151e27}
+  [data-theme=dark] .button.ghost:hover{background:#ffffff15}
+  [data-theme=dark] .project{--project-ink:#fff7ec;--project-muted:#d9e2e7;--project-border:#768797;color:var(--project-ink)}
+  [data-theme=dark] .subalert{background:#193731}
+  [data-theme=dark] .campus{background:#1b324a}
+  [data-theme=dark] .relay{background:#392e25}
+  [data-theme=dark] .activity{background:#302942}
+  [data-theme=dark] .ledger{background:#3b2932}
+  [data-theme=dark] :is(.approach-section,.contact-section){background:#0c131a;border-color:var(--line)}
+  [data-theme=dark] :is(.approach-tab.active,.approach-panel,.repo-controls button,.repo-card){background:#202e3b;color:var(--ink);border-color:var(--line)}
+  [data-theme=dark] .repo-card-title{color:#fff}
+  [data-theme=dark] .repo-card .repo-card-meta small{color:#eac8ac!important}
+  [data-theme=dark] .approach-panel-copy span{color:var(--accent)}
+  [data-theme=dark] dialog{color-scheme:light;--ink:#1b1917;--paper:#f8f6f2;--muted:#615a51;--accent:#98442a;color:var(--ink);background:var(--paper)}
+  [data-theme=dark] dialog .button.dark{background:#1b1917;color:white}
+  [data-theme=dark] .repo-card-cover.repo-only{color:#252119}
+}
+@media print{.print-bar,#themeToggle{display:none!important}}
