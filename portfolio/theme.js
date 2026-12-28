@@ -5,7 +5,7 @@
     root.dataset.theme = dark ? 'dark' : 'light';
     button.setAttribute('aria-pressed', String(dark));
     button.title = dark ? 'Use light theme' : 'Use dark theme';
-    document.querySelector('meta[name="theme-color"]')?.setAttribute('content',dark?'#111921':'#f8f6f2');
+    document.querySelector('meta[name="theme-color"]')?.setAttribute('content',dark?'#191b1b':'#fafaf6');
   }
   show(root.dataset.theme === 'dark');
   button.addEventListener('click', () => {
